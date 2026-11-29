@@ -1,0 +1,229 @@
+/* =====================================================
+   ملف التنسيق (CSS) لموقع محافظة مسندم
+   الألوان مستوحاة من البحر والجبال: أزرق بحري، تركوازي، بيج، أبيض
+   ===================================================== */
+
+/* ---- 1) الألوان نخزنها في متغيرات حتى يسهل تغييرها ---- */
+:root {
+  --navy: #0b3d5c;       /* أزرق بحري */
+  --teal: #1fa8a8;       /* تركوازي */
+  --teal-light: #d8f0ee; /* تركوازي فاتح */
+  --beige: #f4ead8;      /* بيج */
+  --white: #ffffff;      /* أبيض */
+  --text: #1d2d3a;       /* لون النص */
+}
+
+/* ---- 2) إعدادات عامة لكل الصفحات ---- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: var(--beige);
+  color: var(--text);
+  font-size: 18px;      /* حجم النص العادي */
+  line-height: 1.9;
+}
+
+/* ---- 3) شريط التنقل (القائمة العلوية) ---- */
+.site-header {
+  background-color: var(--navy);
+  position: sticky;     /* يبقى ظاهراً أعلى الصفحة عند النزول */
+  top: 0;
+  z-index: 10;
+}
+
+.site-header ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;      /* على الهاتف تنزل الروابط لسطر جديد */
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+}
+
+.site-header a {
+  display: block;
+  color: var(--white);
+  text-decoration: none;
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-size: 17px;
+}
+
+.site-header a:hover,
+.site-header a.active {
+  background-color: var(--teal);
+}
+
+/* ---- 4) منطقة العنوان الكبيرة (الغلاف) ---- */
+.hero {
+  background: linear-gradient(180deg, var(--navy), var(--teal));
+  color: var(--white);
+  padding: 40px 16px 0 16px;
+  text-align: center;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: 24px auto 0 auto;
+  border-radius: 24px 24px 0 0;
+}
+
+/* العنوان الرئيسي في الصفحة الرئيسية: أكبر خط في الموقع + محاذاة للوسط */
+.main-title {
+  font-size: 56px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* عناوين الصفحات الداخلية (أصغر من العنوان الرئيسي) */
+.page-title {
+  font-size: 34px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.hero p.sub {
+  font-size: 19px;
+  opacity: 0.95;
+}
+
+/* ---- 5) محتوى الصفحة ---- */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 18px 40px 18px;
+}
+
+.container h2 {
+  font-size: 26px;
+  color: var(--navy);
+  margin: 26px 0 10px 0;
+  padding-right: 14px;
+  border-right: 6px solid var(--teal);   /* خط تركوازي بجانب العنوان */
+}
+
+.container h3 {
+  font-size: 21px;
+  color: var(--navy);
+}
+
+.container p {
+  margin-bottom: 12px;
+}
+
+/* ---- 6) البطاقات ---- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 16px;
+}
+
+.card {
+  background-color: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 0 var(--teal);       /* ظل تركوازي غير تقليدي */
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.card .card-body {
+  padding: 16px 18px 20px 18px;
+}
+
+.card .card-body p {
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.card a.btn {
+  display: inline-block;
+  margin-top: 6px;
+  background-color: var(--navy);
+  color: var(--white);
+  text-decoration: none;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 16px;
+}
+
+.card a.btn:hover {
+  background-color: var(--teal);
+}
+
+/* ---- 7) صندوق ملاحظة وقوائم ---- */
+.note {
+  background-color: var(--teal-light);
+  border-right: 6px solid var(--teal);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 18px 0;
+  font-size: 17px;
+}
+
+.container ul.list {
+  padding-right: 24px;
+  margin-bottom: 12px;
+}
+
+.container ul.list li {
+  margin-bottom: 4px;
+}
+
+/* ---- 8) الجدول (صفحة الفنادق) ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 12px 0 18px 0;
+  font-size: 17px;
+}
+
+th {
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 10px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--teal-light);
+}
+
+/* ---- 9) أسفل الصفحة ---- */
+.site-footer {
+  background-color: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 22px 12px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.site-footer a {
+  color: var(--teal-light);
+}
+
+/* ---- 10) التصميم المتجاوب للهاتف (الشاشات الصغيرة) ---- */
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .main-title { font-size: 34px; }   /* ما زال أكبر من بقية النصوص */
+  .page-title { font-size: 26px; }
+  .container h2 { font-size: 22px; }
+  .site-header a { padding: 5px 12px; font-size: 15px; }
+}
